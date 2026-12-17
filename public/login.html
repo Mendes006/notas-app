@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas · Entrar</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="pagina-login">
+  <form id="form" class="login">
+    <h1>Notas</h1>
+    <label for="senha">Senha de acesso</label>
+    <input id="senha" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit">Entrar</button>
+    <p id="erro" role="alert"></p>
+  </form>
+  <script>
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resp = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senha: document.getElementById('senha').value }),
+      });
+      if (resp.ok) location.href = '/';
+      else document.getElementById('erro').textContent = (await resp.json()).erro;
+    });
+  </script>
+</body>
+</html>

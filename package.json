@@ -1,0 +1,13 @@
+{
+  "name": "notas-app",
+  "version": "0.1.0",
+  "description": "App de notas estilo Bloco de Notas com cópia em um clique, salvo em .md e enviado ao GitHub.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "gerar-hash": "node scripts/gerar-hash.js"
+  }
+}

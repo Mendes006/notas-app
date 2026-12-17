@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <strong>Notas</strong>
+    <button id="nova" type="button">Nova nota</button>
+    <button id="salvar" type="button" disabled title="Ctrl+S">Salvar</button>
+    <button id="apagar" type="button" disabled>Apagar</button>
+    <button id="cofre" type="button" title="Senhas ficam criptografadas no cofre">🔒 Cofre trancado</button>
+    <span id="status" role="status" aria-live="polite"></span>
+    <button id="sair" type="button" class="direita">Sair</button>
+  </header>
+  <main class="layout">
+    <nav aria-label="Notas">
+      <ul id="lista"></ul>
+    </nav>
+    <section class="editor">
+      <h1 id="titulo">Escolha ou crie uma nota</h1>
+      <textarea id="texto" spellcheck="false" disabled
+        placeholder="Escreva livremente. Linhas como &#10;link: https://...&#10;login: usuario&#10;senha: ...&#10;ganham botão de copiar. Senhas vão para o cofre."></textarea>
+    </section>
+    <aside aria-label="Itens copiáveis">
+      <h2>Copiar</h2>
+      <ul id="itens"></ul>
+    </aside>
+  </main>
+  <div id="aviso" class="aviso" hidden>Copiado!</div>
+  <dialog id="dialogo-senha">
+    <form method="dialog" id="form-senha">
+      <h2 id="dialogo-titulo">Senha mestra</h2>
+      <p id="dialogo-texto"></p>
+      <input id="dialogo-campo" type="password" autocomplete="off" required minlength="8">
+      <input id="dialogo-confirma" type="password" autocomplete="off" placeholder="Repita a senha" minlength="8" hidden>
+      <p id="dialogo-erro" role="alert"></p>
+      <menu>
+        <button value="cancelar" formnovalidate>Cancelar</button>
+        <button value="ok" id="dialogo-ok">Abrir</button>
+      </menu>
+    </form>
+  </dialog>
+</body>
+</html>
